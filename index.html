@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 — Ibrahim’s Iqrah 🌹✨</title>
+<style>
+@import url('https://googleapis.com');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(160deg,#1a000b,#3d081b,#6e1423,#a4133c);color:#fff0f3;font-family:'Poppins',sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+#overlay{position:fixed;inset:0;background:radial-gradient(circle,#3d081b,#120007);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.btn{margin-top:25px;padding:15px 38px;font-size:1.1rem;font-weight:600;color:#fff;background:linear-gradient(45deg,#ff4d6d,#c9184a);border:none;border-radius:50px;cursor:pointer;box-shadow:0 0 25px rgba(255,77,109,.7)}
+#roses{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.rose{position:absolute;top:-50px;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-50px) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(360deg);opacity:.15}}
+.player-dock{position:fixed;bottom:14px;right:14px;z-index:60;background:rgba(25,0,10,.92);border:1px solid rgba(255,179,193,.5);padding:8px 12px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 8px 25px rgba(0,0,0,.6)}
+.player-top{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#ffccd5;width:100%;justify-content:space-between}
+.yt-box{width:210px;height:68px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,117,143,.4)}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px 130px;position:relative;z-index:2}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);padding:38px 28px;border-radius:24px;border:1px solid rgba(255,182,193,.28);box-shadow:0 15px 35px rgba(0,0,0,.45);max-width:620px;width:100%}
+.day3-card{background:linear-gradient(145deg,rgba(255,117,143,.18),rgba(89,13,34,.6));border:1px solid rgba(255,179,193,.55)}
+.badge{display:inline-block;padding:6px 16px;border-radius:20px;background:rgba(255,77,109,.25);border:1px solid #ff758f;color:#ffccd5;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+h1{font-family:'Great Vibes',cursive;font-size:3.4rem;color:#ffb3c1;text-shadow:0 0 20px rgba(255,179,193,.6);line-height:1.2;min-height:120px}
+h2{font-family:'Playfair Display',serif;font-size:1.9rem;color:#ffb3c1;margin-bottom:16px}
+p{font-size:1.12rem;line-height:1.8;color:#fff0f3}
+.promise-box{margin-top:22px;padding:18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px dashed #ffb3c1;font-style:italic;color:#ffe5ec}
+.advice{background:linear-gradient(145deg,rgba(255,215,130,.14),rgba(128,15,47,.45));border-color:rgba(255,218,158,.5)}
+.advice h2{color:#ffe0a3}
+.advice p{color:#fff8eb;font-style:italic}
+.lyrics{border-left:3px solid #ff758f;text-align:left;padding-left:20px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.08rem;line-height:1.85;color:#ffe5ec}
+.tag{font-family:'Poppins',sans-serif;font-style:normal;font-size:.82rem;color:#ff8fa3;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;display:block}
+.divider{width:140px;height:1px;background:linear-gradient(90deg,transparent,#ffb3c1,transparent);margin:20px auto}
+.exit{display:inline-block;margin-top:24px;padding:12px 28px;background:linear-gradient(45deg,#ff4d6d,#a4133c);color:#fff;border-radius:30px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="overlay">
+  <div style="font-size:55px;margin-bottom:10px">🌹✨🎶</div>
+  <h2 style="font-family:'Great Vibes',cursive;font-size:3rem;color:#ffb3c1">For Ibrahim’s Iqrah</h2>
+  <p style="color:#ffccd5;margin-top:8px;font-size:.95rem">Day 3 is waiting for you...</p>
+  <button class="btn" onclick="startDay3()">Tap to Open Day 3 🌹</button>
+</div>
+
+<!-- Visible Mini YouTube Player (Required by YouTube so Mobile Browsers Play Audio) -->
+<div class="player-dock">
+  <div class="player-top">
+    <span>🎶 A Thousand Years</span>
+    <span style="font-size:.7rem;opacity:.8">Tap ▶ if paused</span>
+  </div>
+  <div class="yt-box" id="yt-holder"></div>
+</div>
+
+<div id="roses"></div>
+
+<!-- DAY 3: NEW OPENING -->
+<section>
+  <div class="card day3-card">
+    <div class="badge">Day 3 • A New Chapter 🌹✨</div>
+    <div style="font-size:46px;margin-bottom:10px">💖🌹💖</div>
+    <h1 id="typer"></h1>
+    <p style="margin-top:15px;color:#ffe5ec">Three days in, and somehow you make every single day feel brighter than the last.</p>
+    <div class="promise-box">
+      “Iqrah, today I just have one lovely request for you: close your eyes for a second, take a deep breath, smile that pretty smile of yours, and promise me you’ll never forget how deeply cherished you are—today, tomorrow, and for a thousand years.”
+    </div>
+    <p style="margin-top:28px;font-size:.9rem;color:#ffccd5">Scroll down to revisit our memories ↓</p>
+  </div>
+</section>
+
+<!-- DAY 2 RETAINED BELOW -->
+<section>
+  <div class="card">
+    <div class="badge">Day 2 • Memory ✨</div>
+    <h2>Even Miles Apart... 🌍❤️</h2>
+    <p>Even though we’re destined to live apart right now, I know in my heart that someday we’ll make it—and we will finally meet. Until that day comes, every little corner I build here is for you, Iqrah.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card advice">
+    <div class="badge" style="border-color:#ffe0a3;color:#ffe0a3">A Little Advice For You 🌟</div>
+    <h2>Whenever You Feel Lost... 🤍</h2>
+    <p>“If you ever feel lost and don’t know what to do—or whenever there is something you truly want to achieve—just remember your mother, and ask yourself what she would do.”</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <div class="lyrics">
+      <span class="tag">🎵 For You — Life of the Party</span>
+      "We don't have to be ordinary<br>Make your best mistakes<br>'Cause we don't have the time to be sorry<br>So baby, be the life of the party<br>I'm tellin' you to take your shot, it might be scary<br>Hearts are gonna break<br>'Cause we don't have the time to be sorry<br>So baby, be the life of the party<br><br>Together we can just let go<br>Pretend like there's no one else here that we know<br>Slow dance, fall in love as the club track plays<br>We don't care what them people say..."
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="background:linear-gradient(145deg,rgba(128,15,47,.6),rgba(201,24,74,.35))">
+    <div class="lyrics">
+      <span class="tag">🌅 My Last Request — Wildest Dreams</span>
+      "And I can see the end as it began,<br>My last request is—<br>Say you'll remember me<br>Standing in a nice dress,<br>Staring at the sunset, babe<br>Red lips and rosy cheeks<br>Say you'll see me again<br>Even if it's just in your wildest dreams..."
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <div style="font-size:42px;margin-bottom:12px">🥀✨❤️</div>
+    <h2>Until We Meet Again Next Day...</h2>
+    <p>And it will be good—at least I can tolerate you until menstruation, so don’t be hard on me during that period. 😉❤️</p>
+    <div class="divider"></div>
+    <p style="font-size:1rem;color:#ffccd5">Take care of yourself, keep smiling, and remember you’re always on my mind.</p>
+    <div class="exit">Always Yours, Ibrahim • Day 3 🌹</div>
+  </div>
+</section>
+
+<script>
+var msg = "Welcome to Day 3, Ibrahim’s Iqrah...";
+var i = 0;
+
+function startDay3() {
+  document.getElementById("overlay").style.display = "none";
+  document.getElementById("yt-holder").innerHTML =
+    '<iframe width="210" height="68" src="https://youtube.com" title="A Thousand Years" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  typeText();
+}
+
+function typeText() {
+  if (i < msg.length) {
+    document.getElementById("typer").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(typeText, 85);
+  }
+}
+
+setInterval(function() {
+  var r = document.createElement("div");
+  var icons = ["🌹","🥀","✨","❤️","🌸"];
+  r.className = "rose";
+  r.innerText = icons[Math.floor(Math.random() * icons.length)];
+  r.style.left = Math.random() * 100 + "vw";
+  r.style.animationDuration = (Math.random() * 3 + 4.5) + "s";
+  r.style.fontSize = (Math.random() * 14 + 16) + "px";
+  document.getElementById("roses").appendChild(r);
+  setTimeout(function(){ r.remove(); }, 7500);
+}, 380);
+</script>
+</body>
+</html>
