@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 — Ibrahim’s Iqrah 🌹🍫</title>
+<style>
+@import url('https://googleapis.com');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(160deg,#1a000b,#3d081b,#6e1423,#a4133c);color:#fff0f3;font-family:'Poppins',sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+#overlay{position:fixed;inset:0;background:radial-gradient(circle,#3d081b,#120007);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.btn{margin-top:25px;padding:15px 38px;font-size:1.1rem;font-weight:600;color:#fff;background:linear-gradient(45deg,#ff4d6d,#c9184a);border:none;border-radius:50px;cursor:pointer;box-shadow:0 0 25px rgba(255,77,109,.7)}
+#roses,#candies{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#roses{z-index:5}
+#candies{z-index:80}
+.rose,.candy{position:absolute;top:-60px;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0deg);opacity:1}100%{transform:translateY(108vh) rotate(540deg);opacity:.2}}
+.player-dock{position:fixed;bottom:12px;right:12px;z-index:70;background:rgba(25,0,10,.92);border:1px solid rgba(255,179,193,.5);padding:7px 11px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 8px 25px rgba(0,0,0,.6)}
+.player-top{display:flex;align-items:center;gap:8px;font-size:.75rem;color:#ffccd5;width:100%;justify-content:space-between}
+.yt-box{width:200px;height:62px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,117,143,.4)}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px 120px;position:relative;z-index:2}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);padding:36px 26px;border-radius:24px;border:1px solid rgba(255,182,193,.28);box-shadow:0 15px 35px rgba(0,0,0,.45);max-width:620px;width:100%}
+.day5-card{background:linear-gradient(145deg,rgba(255,117,143,.2),rgba(61,8,27,.82));border:1px solid rgba(255,179,193,.58)}
+.day4-card{background:linear-gradient(145deg,rgba(255,143,163,.16),rgba(61,8,27,.75));border:1px solid rgba(255,179,193,.45)}
+.badge{display:inline-block;padding:6px 16px;border-radius:20px;background:rgba(255,77,109,.25);border:1px solid #ff758f;color:#ffccd5;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+h1{font-family:'Great Vibes',cursive;font-size:3.2rem;color:#ffb3c1;text-shadow:0 0 20px rgba(255,179,193,.6);line-height:1.2;min-height:95px}
+h2{font-family:'Playfair Display',serif;font-size:1.85rem;color:#ffb3c1;margin-bottom:14px}
+p{font-size:1.1rem;line-height:1.85;color:#fff0f3}
+.candy-btn{margin-top:22px;padding:15px 32px;font-size:1.05rem;font-weight:600;color:#fff;background:linear-gradient(45deg,#ff758f,#ff4d6d,#c9184a);border:2px solid #ffe0a3;border-radius:50px;cursor:pointer;box-shadow:0 0 25px rgba(255,117,143,.65);transition:transform .2s}
+.candy-btn:active{transform:scale(.94)}
+#candy-msg{margin-top:16px;font-size:1rem;color:#ffe0a3;font-style:italic;min-height:28px}
+.sketch-wrap{position:relative;width:300px;height:360px;margin:18px auto;border-radius:18px;overflow:hidden;background:#faf3e8;border:3px solid #ffb3c1;box-shadow:0 12px 30px rgba(0,0,0,.55);touch-action:none;cursor:crosshair}
+#sketch-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#pencil-tip{position:absolute;font-size:28px;pointer-events:none;transform:translate(-4px,-26px);display:none;z-index:10}
+.sketch-controls{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.mini-btn{padding:8px 18px;border-radius:20px;border:1px solid #ffb3c1;background:rgba(255,77,109,.25);color:#fff0f3;font-size:.85rem;cursor:pointer}
+#live-note{min-height:48px;margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;color:#ffe0a3;font-size:1.02rem}
+#final-love-note{display:none;margin-top:16px;padding:18px;border-radius:16px;background:rgba(255,255,255,.1);border:1px dashed #ffb3c1;font-style:italic;color:#ffe5ec}
+.promise-box{margin-top:20px;padding:18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px dashed #ffb3c1;font-style:italic;color:#ffe5ec}
+.advice{background:linear-gradient(145deg,rgba(255,215,130,.14),rgba(128,15,47,.45));border-color:rgba(255,218,158,.5)}
+.advice h2{color:#ffe0a3}
+.advice p{color:#fff8eb;font-style:italic}
+.lyrics{border-left:3px solid #ff758f;text-align:left;padding-left:20px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;line-height:1.85;color:#ffe5ec}
+.tag{font-family:'Poppins',sans-serif;font-style:normal;font-size:.8rem;color:#ff8fa3;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:block}
+.divider{width:140px;height:1px;background:linear-gradient(90deg,transparent,#ffb3c1,transparent);margin:20px auto}
+.exit{display:inline-block;margin-top:24px;padding:12px 28px;background:linear-gradient(45deg,#ff4d6d,#a4133c);color:#fff;border-radius:30px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="overlay">
+  <div style="font-size:55px;margin-bottom:10px">🌹🎶🍫</div>
+  <h2 style="font-family:'Great Vibes',cursive;font-size:3rem;color:#ffb3c1">For Ibrahim’s Iqrah</h2>
+  <p style="color:#ffccd5;margin-top:8px;font-size:.95rem">Day 5 is ready for you, sweetheart...</p>
+  <button class="btn" onclick="startDay5()">Tap to Open Day 5 🌹</button>
+</div>
+
+<div class="player-dock">
+  <div class="player-top">
+    <span>🎶 Kajra Mohabbat Wala</span>
+    <a href="https://www.youtube.com/watch?v=CrTO3YVvIFQ" target="_blank" rel="noopener" style="color:#ffe0a3;text-decoration:none;font-size:.72rem">YouTube ↗</a>
+  </div>
+  <div class="yt-box" id="yt-holder"></div>
+</div>
+
+<div id="roses"></div>
+<div id="candies"></div>
+
+<!-- DAY 5: SCROLL JOURNEY -->
+<section>
+  <div class="card day5-card">
+    <div class="badge">Day 5 • For Sweetheart 🌹✨</div>
+    <h1 id="typer"></h1>
+    <p style="margin-top:14px">Hey Iqrah, how you doin? Mm so fifth day, haan—you and your obsession with the Day 5 😉👉🏻👈🏻</p>
+    <p style="margin-top:26px;font-size:.9rem;color:#ffccd5">Scroll down slowly ↓</p>
+  </div>
+</section>
+
+<section>
+  <div class="card day5-card">
+    <div class="badge">Day 5 • Confession 🤧</div>
+    <h2>Kinda Silly, Right?</h2>
+    <p>It’s kinda silly, cause main naa roti hui ladkiyo se door bhagtaa hu… but jab tum roti ho, I just wanna kiss you. 🤧👉🏻👈🏻</p>
+    <p style="margin-top:26px;font-size:.9rem;color:#ffccd5">Scroll down ↓</p>
+  </div>
+</section>
+
+<section>
+  <div class="card advice">
+    <div class="badge" style="border-color:#ffe0a3;color:#ffe0a3">Day 5 • Remember This ✨</div>
+    <h2>You Know What... 🤍</h2>
+    <p>“There’s a saying in Hindi: <b>Mann kaa huaa toh achaa, mann kaa naa huaa toh aur bhi achha—kyun ke woh God ki taraf se hota hai.</b>”</p>
+    <p style="margin-top:26px;font-size:.9rem;color:#ffccd5">Scroll down ↓</p>
+  </div>
+</section>
+
+<section>
+  <div class="card day5-card">
+    <div class="badge">Day 5 • Always Here 👀</div>
+    <h2>Don’t Worry About Anything</h2>
+    <p>And don’t worry about anything—if anything goes wrong, I’ll be there for you. 👀👉🏻👈🏻</p>
+    <p style="margin-top:26px;font-size:.9rem;color:#ffccd5">Scroll down ↓</p>
+  </div>
+</section>
+
+<section>
+  <div class="card day5-card">
+    <div class="badge">Day 5 • Mubarak Baad 🎉🌹</div>
+    <h2>When Your 5 Days Walaa Comes Back...</h2>
+    <p>And yes, when your 5 days walaa comes back, sabsey pehley mai aayungaa mubarak baath deney 🤧👉🏻👈🏻 — that’s it, sweetheart. ❤️</p>
+    <p style="margin-top:26px;font-size:.9rem;color:#ffccd5">Scroll down for a sweet treat ↓</p>
+  </div>
+</section>
+
+<section>
+  <div class="card day5-card">
+    <div style="font-size:46px;margin-bottom:10px">🍬🍫🍭🍩</div>
+    <h2>Sweet Treat For You, Iqrah</h2>
+    <p>Tap below to have some candies & chocolates pop up!</p>
+    <button type="button" class="candy-btn" onclick="showerCandies()">Tap to Have Some Candies 🍬🍫</button>
+    <div id="candy-msg"></div>
+    <p style="margin-top:28px;font-size:.88rem;color:#ffccd5">Keep scrolling down to revisit Day 4, Day 3 & Day 2 ↓</p>
+  </div>
+</section>
+<!-- DAY 4 RETAINED -->
+<section>
+  <div class="card day4-card">
+    <div class="badge">Day 4 • Just The Way You Are ✏️🎶</div>
+    <h2>Your Pencil Sketch</h2>
+    <p style="font-size:1rem;color:#ffe5ec">Swipe across the canvas to sketch your portrait & unlock love notes...</p>
+    <div class="sketch-wrap" id="sketch-box">
+      <canvas id="sketch-canvas" width="300" height="360"></canvas>
+      <div id="pencil-tip">✏️</div>
+    </div>
+    <div id="live-note">✨ Swipe the paper to begin sketching...</div>
+    <div class="sketch-controls">
+      <button type="button" class="mini-btn" onclick="autoSketch()">Auto-Draw ✨</button>
+      <button type="button" class="mini-btn" onclick="resetSketch()">Reset Paper 🔄</button>
+    </div>
+    <div id="final-love-note">
+      “When I see your face, there's not a thing that I would change—and Iqrah, you look so HYDERABADI! You're amazing, just the way you are.” ❤️✏️👑
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="background:linear-gradient(145deg,rgba(255,117,143,.15),rgba(61,8,27,.7))">
+    <div class="lyrics">
+      <span class="tag">🎶 Day 4 Song — Just The Way You Are (Bruno Mars)</span>
+      "Oh, her eyes, her eyes make the stars look like they're not shinin'<br>
+      Her hair, her hair falls perfectly without her tryin'<br>
+      She's so beautiful and I tell her everyday...<br><br>
+      When I see your face, there's not a thing that I would change<br>
+      'Cause you're amazing, just the way you are<br>
+      And when you smile, the whole world stops and stares for a while<br>
+      'Cause girl, you're amazing, just the way you are..."
+    </div>
+  </div>
+</section>
+
+<!-- DAY 3 RETAINED -->
+<section>
+  <div class="card">
+    <div class="badge">Day 3 • Memory 🌹</div>
+    <h2>A Thousand Years 💖</h2>
+    <p>Three days in, and somehow you make every single day feel brighter than the last.</p>
+    <div class="promise-box">
+      “Iqrah, today I just have one lovely request for you: close your eyes for a second, take a deep breath, smile that pretty smile of yours, and promise me you’ll never forget how deeply cherished you are—today, tomorrow, and for a thousand years.”
+    </div>
+  </div>
+</section>
+
+<!-- DAY 2 RETAINED -->
+<section>
+  <div class="card">
+    <div class="badge">Day 2 • Memory ✨</div>
+    <h2>Even Miles Apart... 🌍❤️</h2>
+    <p>Even though we’re destined to live apart right now, I know in my heart that someday we’ll make it—and we will finally meet. Until that day comes, every little corner I build here is for you, Iqrah.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card advice">
+    <div class="badge" style="border-color:#ffe0a3;color:#ffe0a3">A Little Advice For You 🌟</div>
+    <h2>Whenever You Feel Lost... 🤍</h2>
+    <p>“If you ever feel lost and don’t know what to do—or whenever there is something you truly want to achieve—just remember your mother, and ask yourself what she would do.”</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <div class="lyrics">
+      <span class="tag">🎵 For You — Life of the Party</span>
+      "We don't have to be ordinary<br>Make your best mistakes<br>'Cause we don't have the time to be sorry<br>So baby, be the life of the party<br>I'm tellin' you to take your shot, it might be scary<br>Hearts are gonna break<br>'Cause we don't have the time to be sorry<br>So baby, be the life of the party<br><br>Together we can just let go<br>Pretend like there's no one else here that we know<br>Slow dance, fall in love as the club track plays<br>We don't care what them people say..."
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="background:linear-gradient(145deg,rgba(128,15,47,.6),rgba(201,24,74,.35))">
+    <div class="lyrics">
+      <span class="tag">🌅 My Last Request — Wildest Dreams</span>
+      "And I can see the end as it began,<br>My last request is—<br>Say you'll remember me<br>Standing in a nice dress,<br>Staring at the sunset, babe<br>Red lips and rosy cheeks<br>Say you'll see me again<br>Even if it's just in your wildest dreams..."
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <div style="font-size:42px;margin-bottom:12px">🍒🥀✨❤️</div>
+    <h2>Until We Meet Again, My Cheri Cheri Lady...</h2>
+    <p>Cheri, cheri lady, going through motion—love is where you find it, listen to your heart. You are the sweetest part of every single day, Iqrah, and I’ll always cherish you. 🍒💖</p>
+    <div class="divider"></div>
+    <p style="font-size:1rem;color:#ffccd5">Take care of yourself, keep smiling, and remember you’re always on my mind.</p>
+    <div class="exit">Always Yours, Ibrahim • Day 5 🌹</div>
+  </div>
+</section>
+
+<script>
+var msg = "Welcome to Day 5, Ibrahim’s Iqrah...", i = 0;
+
+function startDay5() {
+  document.getElementById("overlay").style.display = "none";
+  document.getElementById("yt-holder").innerHTML =
+    '<iframe width="200" height="62" src="https://youtube.com" title="Kajra Mohabbat Wala" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  typeText();
+}
+
+function typeText() {
+  if (i < msg.length) {
+    document.getElementById("typer").innerHTML += msg.charAt(i++);
+    setTimeout(typeText, 85);
+  }
+}
+
+/* Candies & Chocolates Shower */
+var candyCount = 0;
+function showerCandies() {
+  candyCount++;
+  var treats = ["🍫", "🍬", "🍭", "🍩", "🍪", "🧁", "🍓", "🍒", "💖"];
+  var container = document.getElementById("candies");
+  for (var k = 0; k < 42; k++) {
+    (function(delay) {
+      setTimeout(function() {
+        var el = document.createElement("div");
+        el.className = "candy";
+        el.innerText = treats[Math.floor(Math.random() * treats.length)];
+        el.style.left = Math.random() * 96 + "vw";
+        el.style.fontSize = (Math.random() * 18 + 22) + "px";
+        el.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+        container.appendChild(el);
+        setTimeout(function() { el.remove(); }, 4800);
+      }, delay * 35);
+    })(k);
+  }
+  document.getElementById("candy-msg").innerText =
+    candyCount === 1
+      ? "Sweet chocolates & candies for the sweetest girl! 🍫🍬✨ (Tap again for more!)"
+      : "Another shower of chocolates for Iqrah! (" + candyCount + "x) 🍫🍭💖";
+}
+
+/* Day 4 Portrait Canvas */
+var art = document.createElement("canvas");
+art.width = 300; art.height = 360;
+var a = art.getContext("2d");
+
+function st(fn, al, w) {
+  a.save();
+  a.strokeStyle = "rgba(42,34,32," + (al || 0.78) + ")";
+  a.lineWidth = w || 1.4;
+  a.lineCap = "round";
+  fn(); a.stroke(); a.restore();
+}
+
+a.strokeStyle = "rgba(160,140,120,0.14)";
+for (var y = 12; y < 360; y += 14) {
+  a.beginPath(); a.moveTo(0, y); a.lineTo(300, y); a.stroke();
+}
+
+for (var h = 0; h < 20; h++) {
+  var o = (h - 10) * 3.4;
+  st(function() { a.beginPath(); a.moveTo(150 + o * 0.5, 50); a.bezierCurveTo(60 + o, 75, 52 + o, 205, 76 + o * 1.1, 315); }, 0.45, 1.3);
+  st(function() { a.beginPath(); a.moveTo(150 + o * 0.5, 50); a.bezierCurveTo(240 + o, 75, 248 + o, 205, 224 + o * 1.1, 315); }, 0.45, 1.3);
+}
+
+for (var f = 0; f < 2; f++) {
+  st(function() {
+    a.beginPath(); a.moveTo(106 + f, 128);
+    a.bezierCurveTo(104, 185, 126, 222, 150, 228 + f);
+    a.bezierCurveTo(174, 222, 196, 185, 194 - f, 128);
+    a.bezierCurveTo(192, 86, 108, 86, 106 + f, 128);
+  }, 0.8, 1.5);
+}
+
+for (var s = 0; s < 12; s++) {
+  st(function() { a.beginPath(); a.moveTo(115 + s * 1.2, 180 + s * 2); a.lineTo(126 + s * 1.3, 187 + s * 2); }, 0.22, 1);
+  st(function() { a.beginPath(); a.moveTo(185 - s * 1.2, 180 + s * 2); a.lineTo(174 - s * 1.3, 187 + s * 2); }, 0.22, 1);
+}
+
+st(function() {
+  a.beginPath(); a.moveTo(118, 132); a.quadraticCurveTo(131, 125, 142, 131);
+  a.moveTo(158, 131); a.quadraticCurveTo(169, 125, 182, 132);
+}, 0.85, 1.8);
+
+st(function() {
+  a.beginPath(); a.moveTo(120, 144); a.quadraticCurveTo(131, 137, 141, 144); a.quadraticCurveTo(131, 149, 120, 144);
+  a.moveTo(159, 144); a.quadraticCurveTo(169, 137, 180, 144); a.quadraticCurveTo(169, 149, 159, 144);
+}, 0.9, 1.6);
+
+a.fillStyle = "rgba(42,34,32,0.88)";
+a.beginPath(); a.arc(131, 144, 3.6, 0, 6.28); a.fill();
+a.beginPath(); a.arc(169, 144, 3.6, 0, 6.28); a.fill();
+
+st(function() {
+  a.beginPath(); a.moveTo(150, 148); a.quadraticCurveTo(147, 168, 145, 174); a.quadraticCurveTo(150, 177, 155, 174);
+  a.moveTo(134, 192); a.quadraticCurveTo(150, 206, 166, 192);
+  a.moveTo(138, 193); a.quadraticCurveTo(150, 199, 162, 193);
+  a.moveTo(134, 224); a.lineTo(130, 262); a.moveTo(166, 224); a.lineTo(170, 262);
+  a.moveTo(85, 295); a.quadraticCurveTo(150, 255, 215, 295);
+  a.arc(196, 102, 9, 0, 5.6);
+}, 0.8, 1.5);
+
+a.font = "16px serif"; a.fillStyle = "rgba(70,45,50,0.7)";
+a.fillText("♪", 58, 110); a.fillText("♫", 232, 125); a.fillText("✦", 68, 175); a.fillText("✦", 228, 185);
+a.font = "italic 15px 'Playfair Display',serif"; a.fillStyle = "rgba(80,35,45,0.9)"; a.textAlign = "center";
+a.fillText("Just The Way You Are, Iqrah 🌹", 150, 342);
+
+var c = document.getElementById("sketch-canvas"), ctx = c.getContext("2d");
+var tip = document.getElementById("pencil-tip"), note = document.getElementById("live-note");
+var dr = false, cnt = 0;
+
+function resetSketch() {
+  ctx.fillStyle = "#faf3e8"; ctx.fillRect(0, 0, 300, 360);
+  ctx.fillStyle = "rgba(120,80,85,0.6)"; ctx.font = "15px Poppins,sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("✏️ Swipe here to sketch Iqrah...", 150, 180);
+  cnt = 0; tip.style.display = "none";
+  note.innerText = "✨ Swipe the paper to begin sketching...";
+  document.getElementById("final-love-note").style.display = "none";
+}
+resetSketch();
+
+function revealAt(x, y) {
+  tip.style.display = "block"; tip.style.left = x + "px"; tip.style.top = y + "px";
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, 26, 0, 6.28); ctx.clip(); ctx.drawImage(art, 0, 0); ctx.restore();
+  ctx.strokeStyle = "rgba(50,40,40,0.16)"; ctx.lineWidth = 1;
